@@ -2,6 +2,14 @@
 
 # Call Me Maybe
 
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-CPU-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
+![uv](https://img.shields.io/badge/uv-DE5FE9?style=for-the-badge&logo=uv&logoColor=white)
+![42](https://img.shields.io/badge/42-School-000000?style=for-the-badge&logo=42&logoColor=white)
+
+> Function calling con *constrained decoding* sobre Qwen3-0.6B: el modelo solo puede elegir tokens que mantengan válido el esquema JSON. (README en inglés, como pide el subject de 42.)
+
 ## Description
 
 **Function calling** turns a natural-language request into a structured call. Instead of
@@ -25,6 +33,24 @@ Input files (in `data/input/` by default):
 
 Output: `data/output/function_calling_results.json`, a JSON array with exactly the keys `prompt`,
 `name` and `parameters` for each prompt.
+
+## Project structure
+
+```
+.
+├── src/
+│   ├── __main__.py              # CLI: argument parsing, error handling, timing
+│   ├── pipeline.py              # loads inputs, runs every prompt, writes the output
+│   ├── constrained_generator.py # logit masking: function trie, number grammar, string automaton
+│   ├── vocabulary.py            # byte-level BPE table, id <-> bytes
+│   ├── models.py                # Pydantic models for inputs and output
+│   └── io_utils.py              # JSON loading/validation and atomic writing
+├── llm_sdk/                     # SDK provided by the subject (Qwen3-0.6B wrapper)
+├── data/input/                  # function definitions and test prompts
+├── test/                        # unit tests, expected results and accuracy script
+├── Makefile
+└── pyproject.toml / uv.lock
+```
 
 ## Instructions
 
@@ -258,10 +284,13 @@ uv run python -m moulinette grade_student_answers --set private --student_answer
 - RFC 8259, the JSON data interchange format.
 - Pydantic v2 documentation: <https://docs.pydantic.dev/>.
 - uv documentation: <https://docs.astral.sh/uv/>.
-- Study notes for this project (in Spanish) in `docs/`.
 
 **How AI was used.** An AI assistant served as a reviewer and tutor for this project. It explained concepts
 (byte-level BPE, logit masking, tries) and helped design and debug the token-level masks,
 including the escape-aware string automaton and the opening-quote issue. It also helped write the
-unit tests and the study notes in `docs/`. Every piece of code was read, run and tested before it
+unit tests. Every piece of code was read, run and tested before it
 was kept.
+
+## Author
+
+Ariel Arcos — [@0xARCOS](https://github.com/0xARCOS)
